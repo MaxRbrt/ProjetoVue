@@ -1,0 +1,683 @@
+/* ============================================================
+   AURORA FINANCE — Design System
+   Estética: Bioluminescent Dark · Vivid Glass · Motion-Rich
+   Fundo: Deep space com auroras animadas
+   Cards: Vidro luminoso com bordas vivas
+   Texto: Sempre alto contraste, nunca se perde no fundo
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+/* ── TOKENS ── */
+:root {
+  /* Fundos */
+  --bg-deep:     #050810;
+  --bg-mid:      #080d1a;
+
+  /* Aurora colors */
+  --aurora-1:    #00f5c8;
+  --aurora-2:    #7b5ea7;
+  --aurora-3:    #ff6b6b;
+  --aurora-4:    #ffd93d;
+  --aurora-5:    #4fc3f7;
+
+  /* Superfícies dos cards — vidro claro */
+  --glass-bg:    rgba(255, 255, 255, 0.07);
+  --glass-bg2:   rgba(255, 255, 255, 0.11);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-shine: rgba(255, 255, 255, 0.22);
+
+  /* Textos — SEMPRE alto contraste */
+  --text-primary:   #f0f4ff;       /* quase branco frio */
+  --text-secondary: #c8d0e8;       /* cinza frio claro */
+  --text-muted:     #7a85a3;       /* muted mas legível */
+  --text-accent:    #00f5c8;       /* aurora verde-ciano */
+
+  /* Semânticos */
+  --success:   #00e5a0;
+  --danger:    #ff6b6b;
+  --warning:   #ffd93d;
+
+  /* Raios */
+  --r-sm:  8px;
+  --r-md:  14px;
+  --r-lg:  20px;
+  --r-xl:  28px;
+
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ══════════════════════════════════════════════
+   FUNDO ANIMADO — Aurora Borealis
+   Múltiplas camadas de orbs coloridos em movimento
+   ══════════════════════════════════════════════ */
+body {
+  min-height: 100vh;
+  background-color: var(--bg-deep);
+  padding: 28px 20px;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Orbs de aurora no fundo usando pseudo-elementos no #app */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Orb ciano superior esquerdo */
+body::before {
+  width: 600px;
+  height: 500px;
+  top: -150px;
+  left: -150px;
+  background: radial-gradient(ellipse, rgba(0,245,200,0.18) 0%, transparent 70%);
+  animation: drift1 18s ease-in-out infinite alternate;
+}
+
+/* Orb roxo inferior direito */
+body::after {
+  width: 700px;
+  height: 600px;
+  bottom: -200px;
+  right: -200px;
+  background: radial-gradient(ellipse, rgba(123,94,167,0.22) 0%, transparent 70%);
+  animation: drift2 22s ease-in-out infinite alternate;
+}
+
+@keyframes drift1 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(80px, 60px) scale(1.15); }
+  100% { transform: translate(-40px, 100px) scale(0.95); }
+}
+
+@keyframes drift2 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-100px, -80px) scale(1.2); }
+  100% { transform: translate(60px, -120px) scale(0.9); }
+}
+
+/* Orb laranja/vermelho central */
+#app::before {
+  content: '';
+  position: fixed;
+  width: 500px;
+  height: 400px;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse, rgba(255,107,107,0.10) 0%, transparent 65%);
+  filter: blur(60px);
+  pointer-events: none;
+  z-index: 0;
+  animation: drift3 25s ease-in-out infinite alternate;
+}
+
+@keyframes drift3 {
+  0%   { transform: translateX(-50%) translateY(0); }
+  100% { transform: translateX(-30%) translateY(-80px); }
+}
+
+/* Garante que o conteúdo fique acima das auroras */
+#app {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+a { text-decoration: none; }
+
+/* ── LAYOUT ── */
+.layout { display: grid; gap: 22px; }
+
+/* ══════════════════════════════════════════════
+   TOPBAR
+   ══════════════════════════════════════════════ */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.4),
+    0 1px 0 var(--glass-shine) inset;
+  animation: fadeDown 0.5s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── MENU ── */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.menu a,
+.menu .linklike {
+  color: var(--text-secondary);
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 0.83rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu a::before,
+.menu .linklike::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,245,200,0.15), rgba(79,195,247,0.1));
+  opacity: 0;
+  transition: opacity 0.25s;
+  border-radius: inherit;
+}
+
+.menu a:hover::before,
+.menu .linklike:hover::before { opacity: 1; }
+
+.menu a:hover,
+.menu .linklike:hover {
+  color: var(--aurora-1);
+  border-color: rgba(0,245,200,0.25);
+}
+
+.menu .linklike {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Cabinet Grotesk', sans-serif;
+}
+
+/* ══════════════════════════════════════════════
+   CARD — Vidro luminoso
+   ══════════════════════════════════════════════ */
+.card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-xl);
+  padding: 32px 30px;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  box-shadow:
+    0 24px 64px rgba(0,0,0,0.5),
+    0 1px 0 var(--glass-shine) inset,
+    0 -1px 0 rgba(0,0,0,0.2) inset;
+  position: relative;
+  overflow: hidden;
+  animation: cardIn 0.55s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* Shimmer animado no topo do card */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; right: -100%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--aurora-1) 30%,
+    var(--aurora-5) 50%,
+    var(--aurora-2) 70%,
+    transparent 100%
+  );
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%   { transform: translateX(-60%); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateX(60%); opacity: 0; }
+}
+
+/* Glow sutil no canto inferior direito */
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(0,245,200,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── TÍTULOS ── */
+h1 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+h1 i {
+  background: linear-gradient(135deg, var(--aurora-1), var(--aurora-5));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-right: 10px;
+}
+
+h2 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+  letter-spacing: -0.02em;
+}
+
+h2 i {
+  background: linear-gradient(135deg, var(--aurora-1), var(--aurora-5));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-right: 8px;
+}
+
+h3 {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 24px 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  position: relative;
+}
+
+h3::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 40px;
+  height: 1px;
+  background: var(--aurora-1);
+}
+
+p {
+  line-height: 1.7;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* ── MUTED / ERROR ── */
+.muted {
+  color: var(--text-muted) !important;
+  font-size: 0.88rem;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.88rem;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: rgba(255,107,107,0.08);
+  border: 1px solid rgba(255,107,107,0.25);
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: shake 0.4s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-6px); }
+  75%       { transform: translateX(6px); }
+}
+
+/* ── FIELDS (Login) ── */
+.field {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 16px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.field input {
+  padding: 13px 16px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-sm);
+  color: var(--text-primary);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.96rem;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.field input::placeholder { color: var(--text-muted); }
+
+.field input:focus {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--aurora-1);
+  box-shadow:
+    0 0 0 3px rgba(0,245,200,0.12),
+    0 0 20px rgba(0,245,200,0.08);
+}
+
+/* ── ACTIONS ── */
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ══════════════════════════════════════════════
+   BOTÕES — Gradiente vivo com glow
+   ══════════════════════════════════════════════ */
+button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #00c9a7 0%, #4fc3f7 100%);
+  color: #050810;
+  border: 0;
+  padding: 11px 22px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 20px rgba(0,201,167,0.3);
+}
+
+/* Shine sweep no hover */
+button::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,0.35),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.45s ease;
+}
+
+button:hover::before { left: 125%; }
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,201,167,0.45);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(0,201,167,0.25);
+}
+
+button.secondary {
+  background: rgba(255,255,255,0.06);
+  color: var(--text-secondary);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: none;
+}
+
+button.secondary::before { display: none; }
+
+button.secondary:hover {
+  background: rgba(255,255,255,0.1);
+  color: var(--text-primary);
+  border-color: rgba(255,255,255,0.2);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+/* ── FORM ROW (Dashboard) ── */
+.form-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.form-row input {
+  padding: 11px 15px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-sm);
+  color: var(--text-primary);
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+}
+
+.form-row input::placeholder { color: var(--text-muted); }
+
+.form-row input:focus {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--aurora-1);
+  box-shadow: 0 0 0 3px rgba(0,245,200,0.12);
+}
+
+/* ══════════════════════════════════════════════
+   LISTA DE DESPESAS
+   ══════════════════════════════════════════════ */
+ul { list-style: none; display: grid; gap: 8px; }
+
+ul li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r-md);
+  transition: all 0.25s cubic-bezier(0.22,1,0.36,1);
+  position: relative;
+  overflow: hidden;
+  animation: listItemIn 0.4s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+ul li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--aurora-1), var(--aurora-5));
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.25s ease;
+  border-radius: 0 2px 2px 0;
+}
+
+ul li:hover::before { transform: scaleY(1); }
+
+ul li:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(0,245,200,0.2);
+  transform: translateX(4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+@keyframes listItemIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+ul li strong {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+ul li span { color: var(--text-secondary); font-size: 0.92rem; }
+
+ul li .valor {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--success);
+  text-shadow: 0 0 20px rgba(0,229,160,0.4);
+}
+
+/* ══════════════════════════════════════════════
+   MODAL OVERLAY
+   ══════════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5,8,16,0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: overlayIn 0.2s ease;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal {
+  max-width: 440px;
+  width: 100%;
+  animation: modalPop 0.35s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.85) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Detalhe do modal */
+.modal p {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.modal p:last-of-type { border-bottom: none; }
+
+.modal p strong {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.modal p span {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+/* ── BADGE STATUS ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.badge.logado {
+  background: rgba(0,229,160,0.1);
+  color: var(--success);
+  border: 1px solid rgba(0,229,160,0.25);
+  box-shadow: 0 0 12px rgba(0,229,160,0.15);
+}
+
+.badge.deslogado {
+  background: rgba(255,255,255,0.05);
+  color: var(--text-muted);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--aurora-1), var(--aurora-2));
+  border-radius: 999px;
+}
+
+/* ══════════════════════════════════════════════
+   ANIMAÇÕES ESCALONADAS PARA CARDS
+   Cada card entra com um pequeno delay
+   ══════════════════════════════════════════════ */
+.layout > *:nth-child(1) { animation-delay: 0.05s; }
+.layout > *:nth-child(2) { animation-delay: 0.12s; }
+.layout > *:nth-child(3) { animation-delay: 0.19s; }
+.layout > *:nth-child(4) { animation-delay: 0.26s; }
+
+ul li:nth-child(1)  { animation-delay: 0.05s; }
+ul li:nth-child(2)  { animation-delay: 0.10s; }
+ul li:nth-child(3)  { animation-delay: 0.15s; }
+ul li:nth-child(4)  { animation-delay: 0.20s; }
+ul li:nth-child(5)  { animation-delay: 0.25s; }
+ul li:nth-child(6)  { animation-delay: 0.30s; }
+ul li:nth-child(7)  { animation-delay: 0.35s; }
+ul li:nth-child(8)  { animation-delay: 0.40s; }
